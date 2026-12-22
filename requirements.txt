@@ -1,0 +1,24 @@
+# Core agent & API stack (Python 3.11+ required)
+langgraph>=1.2.12
+langsmith>=0.4.0
+google-genai>=1.0.0
+pydantic>=2.7.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+python-dotenv>=1.0.0
+python-multipart>=0.0.9
+requests>=2.32.0
+pillow>=10.0.0
+
+# RAG (LlamaIndex + LanceDB + Gemini embeddings)
+llama-index-core>=0.14.0
+llama-index-vector-stores-lancedb>=0.7.1
+llama-index-llms-google-genai>=0.12.1
+llama-index-embeddings-google-genai>=0.7.0
+lancedb>=0.17.0
+
+# MCP Server (v2 stable line: uses MCPServer instead of FastMCP)
+mcp[cli]>=2.4.0
+
+# Lightweight mock storefront UI
+streamlit>=1.38.0

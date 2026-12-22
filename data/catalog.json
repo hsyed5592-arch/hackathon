@@ -1,0 +1,64 @@
+[
+  {
+    "sku": "SKU-101",
+    "name": "Matte Black Ceramic Travel Mug",
+    "category": "Drinkware",
+    "price_inr": 1299,
+    "stock": 24,
+    "colors": [
+      "Matte Black",
+      "Slate Grey"
+    ],
+    "cod_available": true,
+    "return_window_days": 7,
+    "description": "Double-walled 350ml spill-proof ceramic mug with silicone sleeve."
+  },
+  {
+    "sku": "SKU-102",
+    "name": "Wireless Mechanical Keypad",
+    "category": "Electronics",
+    "price_inr": 4499,
+    "stock": 8,
+    "colors": [
+      "Graphite",
+      "Cream"
+    ],
+    "cod_available": false,
+    "return_window_days": 7,
+    "description": "Hot-swappable 21-key Bluetooth/USB-C macro keypad for creators and devs."
+  },
+  {
+    "sku": "SKU-103",
+    "name": "Heavyweight Oversized Cotton Tee",
+    "category": "Apparel",
+    "price_inr": 899,
+    "stock": 42,
+    "colors": [
+      "Olive Green",
+      "Black",
+      "Off-White"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "cod_available": true,
+    "return_window_days": 14,
+    "description": "240 GSM combed cotton oversized t-shirt, pre-shrunk finish."
+  },
+  {
+    "sku": "SKU-104",
+    "name": "USB-C GaN 65W Fast Charger",
+    "category": "Electronics",
+    "price_inr": 2199,
+    "stock": 15,
+    "colors": [
+      "Matte Black"
+    ],
+    "cod_available": true,
+    "return_window_days": 7,
+    "description": "Compact 3-port GaN wall charger with PD 3.0 for laptops and phones."
+  }
+]

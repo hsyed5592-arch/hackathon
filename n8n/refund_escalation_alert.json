@@ -1,0 +1,134 @@
+{
+  "name": "CartPilot - High-Value Refund Escalation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cartpilot-refund-escalation",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "esc-webhook-1",
+      "name": "Webhook (HITL Escalation)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.body.amount_inr }}",
+              "rightValue": 2000,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "esc-if-1",
+      "name": "Amount > INR 2000?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1",
+              "name": "alert_text",
+              "value": "=HIGH-VALUE REFUND NEEDS APPROVAL: {{ $json.body.order_id }} ({{ $json.body.product_name }}) - INR {{ $json.body.amount_inr }} | Reason: {{ $json.body.reason }} | Thread: {{ $json.body.thread_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "esc-set-high",
+      "name": "Format Manager Alert (Connect Discord/Slack/Gmail)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e2",
+              "name": "alert_text",
+              "value": "=CONFIDENCE REVIEW NEEDED: {{ $json.body.order_id }} - {{ $json.body.damage_summary }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "esc-set-low",
+      "name": "Format Confidence Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook (HITL Escalation)": {
+      "main": [
+        [
+          {
+            "node": "Amount > INR 2000?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Amount > INR 2000?": {
+      "main": [
+        [
+          {
+            "node": "Format Manager Alert (Connect Discord/Slack/Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Confidence Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
