@@ -30,6 +30,17 @@ Terminal 2 — Streamlit Demo Storefront & Admin Console:
 streamlit run frontend/streamlit_app.py
 ```
 
+The Streamlit app runs in standalone demo mode by default, using the bundled sample data and simulated workflows. To connect it to the local FastAPI backend instead, set `CARTPILOT_API_URL` before launching Streamlit (PowerShell):
+```powershell
+$env:CARTPILOT_API_URL = "http://127.0.0.1:8000"
+streamlit run frontend/streamlit_app.py
+```
+
+### Deploy the standalone demo to Streamlit Community Cloud
+1. Create an app from this GitHub repository.
+2. Choose branch `main` and main file path `frontend/streamlit_app.py`.
+3. No API keys or secrets are required for standalone demo mode.
+
 ### 2. Turn on Live Gemini 3.8 Flash + LanceDB + LangSmith
 In `.env`:
 1. Set `DEMO_MODE=false`
