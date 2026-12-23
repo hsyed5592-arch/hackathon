@@ -1,0 +1,8 @@
+{
+  "name": "CartPilot Ops",
+  "description": "Autonomous e-commerce storefront and operations console backed by a FastAPI + LangGraph server via a secure server-side proxy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
